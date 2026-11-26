@@ -396,6 +396,11 @@ nav a:hover {
    ABOUT
 ======================================== */
 
+
+/* ========================================
+   ABOUT
+======================================== */
+
 .about-grid {
     display: grid;
 
@@ -429,55 +434,203 @@ nav a:hover {
     margin-bottom: 15px;
 }
 
-.about-cards {
-    display: grid;
-    gap: 18px;
+
+/* ========================================
+   ABOUT IMAGE CAROUSEL
+======================================== */
+
+.about-carousel {
+    width: 100%;
+    min-width: 0;
 }
 
-.about-card {
-    display: flex;
-    align-items: center;
+/* IMAGE CONTAINER */
 
-    gap: 18px;
+.carousel-container {
+    position: relative;
 
-    padding: 25px;
+    width: 100%;
+    height: 380px;
 
-    background: #f5f7fa;
-
-    border-left: 5px solid #ffd21f;
+    overflow: hidden;
 
     border-radius: 7px;
 
-    transition: 0.3s;
+    background: #f5f7fa;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
 }
 
-.about-card:hover {
-    transform: translateX(6px);
+/* IMAGE TRACK */
+
+.carousel-track {
+    display: flex;
+
+    width: 100%;
+    height: 100%;
+
+    transition: transform 0.5s ease-in-out;
 }
 
-.card-icon {
-    min-width: 55px;
-    height: 55px;
+/* EACH SLIDE */
+
+.carousel-slide {
+    flex: 0 0 100%;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+}
+
+/* CAROUSEL IMAGES */
+
+.carousel-slide img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* ========================================
+   CAROUSEL BUTTONS
+======================================== */
+
+.carousel-btn {
+    position: absolute;
+
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 42px;
+    height: 42px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    border-radius: 8px;
+    border: none;
+    border-radius: 50%;
 
-    background: #0b4ea2;
-    color: #ffd21f;
+    background: rgba(255, 255, 255, 0.9);
 
-    font-size: 22px;
-}
-
-.about-card h3 {
     color: #0b4ea2;
-    margin-bottom: 5px;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    z-index: 2;
 }
 
-.about-card p {
-    color: #666666;
+.carousel-btn:hover {
+    background: #ffd21f;
+
+    color: #0b4ea2;
+}
+
+.carousel-prev {
+    left: 15px;
+}
+
+.carousel-next {
+    right: 15px;
+}
+
+
+/* ========================================
+   CAROUSEL DOTS
+======================================== */
+
+.carousel-dots {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    margin-top: 18px;
+}
+
+.carousel-dot {
+    width: 9px;
+    height: 9px;
+
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #cbd0d8;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.carousel-dot.active {
+    width: 25px;
+
+    border-radius: 10px;
+
+    background: #d1a900;
+}
+
+
+/* ========================================
+   RESPONSIVE ABOUT SECTION
+======================================== */
+
+@media (max-width: 992px) {
+
+    .about-grid {
+        grid-template-columns: 1fr;
+
+        gap: 35px;
+    }
+
+    .about-carousel {
+        max-width: 100%;
+    }
+
+    .carousel-container {
+        height: 350px;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .carousel-container {
+        height: 260px;
+    }
+
+    .carousel-btn {
+        width: 36px;
+        height: 36px;
+
+        font-size: 14px;
+    }
+
+    .carousel-prev {
+        left: 10px;
+    }
+
+    .carousel-next {
+        right: 10px;
+    }
+
+    .carousel-dots {
+        gap: 7px;
+    }
+
 }
 
 
